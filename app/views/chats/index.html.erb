@@ -1,0 +1,372 @@
+<div class="ai-page">
+
+  <div class="ai-container">
+
+
+    <!-- Header -->
+
+    <div class="ai-header">
+
+      <div class="ai-logo">
+        🤖
+      </div>
+
+      <div>
+        <h1>AI Assistant</h1>
+        <p>Powered by Llama 3.2</p>
+      </div>
+
+
+      <div class="status">
+        ● Online
+      </div>
+
+    </div>
+
+
+
+    <!-- Chat -->
+
+    <div id="messages" class="messages">
+
+
+      <div class="ai-message">
+
+        <div class="avatar">
+          🤖
+        </div>
+
+        <div class="bubble">
+          Hello 👋
+          <br>
+          I am your AI Assistant.
+          <br>
+          How can I help you today?
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+
+
+    <!-- Input -->
+
+
+    <div class="input-area">
+
+
+      <input
+        id="message"
+        placeholder="Type your message..."
+      >
+
+
+      <button onclick="sendMessage()">
+        Send 🚀
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+
+
+
+<style>
+
+
+*{
+box-sizing:border-box;
+}
+
+
+
+.ai-page{
+
+height:100vh;
+width:100%;
+background:#0f172a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial, sans-serif;
+
+}
+
+
+
+.ai-container{
+
+height:95vh;
+width:95%;
+max-width:1400px;
+background:#111827;
+border-radius:25px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+box-shadow:0 20px 50px rgba(0,0,0,.5);
+
+}
+
+
+
+
+.ai-header{
+
+height:90px;
+display:flex;
+align-items:center;
+padding:0 30px;
+border-bottom:1px solid #374151;
+color:white;
+
+}
+
+
+
+.ai-logo{
+
+height:55px;
+width:55px;
+border-radius:50%;
+background:linear-gradient(135deg,#6366f1,#a855f7);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+margin-right:20px;
+
+}
+
+
+
+.ai-header h1{
+
+margin:0;
+font-size:26px;
+
+}
+
+
+
+.ai-header p{
+
+margin:5px 0;
+color:#9ca3af;
+
+}
+
+
+
+.status{
+
+margin-left:auto;
+background:#064e3b;
+color:#34d399;
+padding:8px 18px;
+border-radius:20px;
+
+}
+
+
+
+
+.messages{
+
+flex:1;
+overflow:auto;
+padding:30px;
+
+}
+
+
+
+.ai-message{
+
+display:flex;
+gap:15px;
+
+}
+
+
+
+.avatar{
+
+height:45px;
+width:45px;
+background:#7c3aed;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+
+}
+
+
+
+.bubble{
+
+background:#1f2937;
+color:#fff;
+padding:18px 25px;
+border-radius:18px;
+font-size:18px;
+max-width:700px;
+line-height:1.5;
+
+}
+
+
+
+
+
+.input-area{
+
+padding:25px;
+border-top:1px solid #374151;
+display:flex;
+gap:20px;
+
+}
+
+
+
+.input-area input{
+
+flex:1;
+height:60px;
+border-radius:30px;
+border:none;
+outline:none;
+padding:0 25px;
+font-size:18px;
+background:#1f2937;
+color:white;
+
+}
+
+
+
+.input-area button{
+
+width:150px;
+border:none;
+border-radius:30px;
+font-size:18px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+background:linear-gradient(135deg,#6366f1,#a855f7);
+
+}
+
+
+</style>
+
+
+
+
+
+<script>
+
+
+function sendMessage(){
+
+let input=document.getElementById("message");
+
+let text=input.value;
+
+
+if(!text)
+return;
+
+
+document.getElementById("messages").innerHTML +=
+`
+
+<div class="ai-message" style="justify-content:flex-end">
+
+<div class="bubble" style="background:#2563eb">
+
+${text}
+
+</div>
+
+<div class="avatar">
+👤
+</div>
+
+</div>
+
+`;
+
+
+input.value="";
+
+
+fetch("/chat",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json",
+
+"X-CSRF-Token":
+document.querySelector(
+'meta[name="csrf-token"]'
+).content
+
+},
+
+body:JSON.stringify({
+
+message:text
+
+})
+
+})
+
+
+.then(r=>r.json())
+
+.then(data=>{
+
+
+document.getElementById("messages").innerHTML +=
+`
+
+<div class="ai-message">
+
+<div class="avatar">
+🤖
+</div>
+
+<div class="bubble">
+
+${data.answer}
+
+</div>
+
+</div>
+
+`;
+
+
+});
+
+
+}
+
+
+</script>
